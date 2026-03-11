@@ -15,50 +15,72 @@
 
 
 
-// #include <iostream>
-// #include <vector>
-// #include<limits.h>
-// using namespace std;
+#include <stdio.h>
 
-// void countingSort(vector<int>& arr) {
-//     // int maxVal = *max_element(arr.begin(), arr.end());
+// Function to find the maximum element in the array
+int findMax(int arr[], int n) {
+    int max = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+    return max;
+}
 
-//     // int minVal = *min_element(arr.begin(), arr.end());
-//     int range = maxVal - minVal + 1;
+// Counting Sort function
+void countingSort(int arr[], int n) {
+    int max = findMax(arr, n);          // find maximum value
+    int count[max + 1];                 // count array
+    int output[n];                      // output array
 
-//     vector<int> count(range, 0), output(arr.size());
+    // Initialize count array with 0
+    for (int i = 0; i <= max; i++) {
+        count[i] = 0;
+    }
 
-//     for (int num : arr) {
-//         count[num - minVal]++;
-//     }
+    // Step 1: Count frequency of each element
+    for (int i = 0; i < n; i++) {
+        count[arr[i]]++;
+    }
 
-//     for (int i = 1; i < range; ++i) {
-//         count[i] += count[i - 1];
-//     }
+    // Step 2: Compute cumulative counts
+    for (int i = 1; i <= max; i++) {
+        count[i] += count[i - 1];
+    }
 
-//     for (int i = arr.size() - 1; i >= 0; --i) {
-//         output[count[arr[i] - minVal] - 1] = arr[i];
-//         count[arr[i] - minVal]--;
-//     }
+    // Step 3: Build output array (stable sorting → go backwards)
+    for (int i = n - 1; i >= 0; i--) {
+        output[count[arr[i]] - 1] = arr[i];
+        count[arr[i]]--;
+    }
 
-//     for (int i = 0; i < arr.size(); ++i) {
-//         arr[i] = output[i];
-//     }
-// }
+    // Step 4: Copy sorted values back into original array
+    for (int i = 0; i < n; i++) {
+        arr[i] = output[i];
+    }
+}
 
-// int main() {
-//     vector<int> arr = {4, 2, 2, 8, 3, 3, 1};
-//     countingSort(arr);
-//     for (int num : arr) {
-//         cout << num << " ";
-//     }
-//     cout << endl;
-//     return 0;
-// }
+int main() {
+    int arr[] = {4, 2, 2, 8, 3, 3, 1};
+    int n = sizeof(arr) / sizeof(arr[0]);
 
+    printf("Original array: ");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
 
+    countingSort(arr, n);
 
+    printf("Sorted array:   ");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
 
+    return 0;
+}
 
 
 // Counting Sort:
